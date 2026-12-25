@@ -19,7 +19,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.android/debug.keystore
-          key: litetube-signing-key-v2
+          key: litetube-signing-key-v1
       - name: Create signing key on first run
         run: |
           mkdir -p ~/.android
