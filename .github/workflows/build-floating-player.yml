@@ -27,12 +27,10 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Build Android APK
         working-directory: NewPipe
         run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
           chmod +x gradlew
           ./gradlew :app:assembleDebug --no-daemon -DskipFormatKtlint=true
 
