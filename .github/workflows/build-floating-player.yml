@@ -1,0 +1,45 @@
+name: Build Floating Player Base (NewPipe)
+on:
+  push:
+    branches:
+      - floating-player-dev
+    paths:
+      - ".github/workflows/build-floating-player.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout NewPipe source
+        uses: actions/checkout@v4
+        with:
+          repository: TeamNewPipe/NewPipe
+          ref: dev
+          path: NewPipe
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build Android APK
+        working-directory: NewPipe
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug --no-daemon -DskipFormatKtlint=true
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NewPipe-Android9-ARMv7-base
+          path: NewPipe/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 7
